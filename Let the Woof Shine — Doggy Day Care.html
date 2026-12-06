@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Let the Woof Shine — Doggy Day Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fffbf2;
+    --cream: #fff2d9;
+    --ink: #221a10;
+    --orange: #ef6c14;
+    --orange-dark: #c6550d;
+    --yellow: #ffc72c;
+    --muted: #6b5e4c;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; }
+
+  body {
+    position: relative;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fredoka', 'Segoe UI', sans-serif;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  main { overflow-x: hidden; }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* --- Top bar / hamburger nav --- */
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .topbar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0.7rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    color: var(--orange-dark);
+    font-size: 1.1rem;
+    text-decoration: none;
+  }
+
+  summary.nav-toggle {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary.nav-toggle::-webkit-details-marker,
+  summary.nav-toggle::marker {
+    display: none;
+    content: "";
+  }
+
+  .burger {
+    background: none;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    width: 42px;
+    height: 38px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .burger span {
+    display: block;
+    width: 20px;
+    height: 3px;
+    background: var(--ink);
+    border-radius: 2px;
+  }
+
+  .nav-details[open] .burger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  summary.nav-toggle:focus-visible {
+    outline: 3px solid var(--orange-dark);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  #site-nav {
+    background: var(--cream);
+    border-bottom: 2px solid var(--orange-dark);
+  }
+
+  #site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem 1.5rem 1rem;
+    max-width: 860px;
+    margin-inline: auto;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  #site-nav a {
+    display: block;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.35rem 0;
+  }
+
+  #site-nav a:hover,
+  #site-nav a:focus-visible {
+    color: var(--orange-dark);
+  }
+
+  #site-nav a:focus-visible {
+    outline: 3px solid var(--orange-dark);
+    outline-offset: 2px;
+  }
+
+  /* --- Hero --- */
+
+  header.hero {
+    background: var(--yellow);
+    position: relative;
+  }
+
+  .hero-content {
+    text-align: center;
+    padding: 2.5rem 1.5rem 4.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  header.hero img {
+    width: min(220px, 55vw);
+    height: auto;
+    display: block;
+    margin: 0 auto 1.25rem;
+    border-radius: 110px;
+  }
+
+  header.hero h1 {
+    font-size: clamp(1.9rem, 6vw, 2.6rem);
+    color: var(--orange-dark);
+    letter-spacing: 0.01em;
+  }
+
+  header.hero p {
+    margin: 0.6rem 0 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+
+  .torn-edge {
+    display: block;
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 42px;
+  }
+
+  /* --- Section rhythm --- */
+
+  section {
+    padding: 3.5rem 0;
+    scroll-margin-top: 4.5rem;
+    position: relative;
+  }
+
+  section:nth-of-type(odd) { background: var(--cream); }
+
+  section .wrap h2 {
+    color: var(--orange);
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  /* --- Paw trail: a zigzag footpath running the length of the page --- */
+
+  .paw-trail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .paw-step {
+    position: absolute;
+    font-size: 5rem;
+    opacity: ;
+    user-select: none;
+  }
+
+  section .wrap > p { max-width: 62ch; }
+
+  /* --- About: text + stat callout --- */
+
+  .about-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  @media (min-width: 680px) {
+    .about-grid {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+
+  .stat-callout {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 20px;
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+  }
+
+  .stat-callout .big {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.75rem;
+    color: var(--yellow);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-callout .label {
+    display: block;
+    margin-top: 0.5rem;
+    font-weight: 700;
+  }
+
+  /* --- Philosophy: scrapbook note grid --- */
+
+  .note-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.6rem 1.4rem;
+    margin-top: 1.75rem;
+  }
+
+  .note-card {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    padding: 1.2rem 1.1rem 1.1rem;
+    position: relative;
+  }
+
+  .note-card:nth-child(odd) { transform: rotate(-1.2deg); }
+  .note-card:nth-child(even) { transform: rotate(1deg); }
+
+  .note-card::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 24px;
+    width: 46px;
+    height: 16px;
+    background: rgba(255, 199, 44, 0.85);
+    border: 1px solid rgba(34, 26, 16, 0.15);
+    transform: rotate(-4deg);
+  }
+
+  .note-card p {
+    margin: 0;
+  }
+
+  /* --- Price list: ticket cards --- */
+
+  .ticket-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  .ticket {
+    position: relative;
+    flex: 1 1 220px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    padding: 1.1rem 1.1rem 1.1rem 1.9rem;
+    clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 16px 58%, 0 50%, 16px 42%);
+  }
+
+  .ticket.featured {
+    flex-basis: 100%;
+    background: var(--orange);
+    color: var(--paper);
+    border-color: var(--orange-dark);
+  }
+
+  .ticket .tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    transform: rotate(-3deg);
+    margin-bottom: 0.5rem;
+  }
+
+  .ticket h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .ticket .price {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.5rem;
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  .note {
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  /* --- Contact: details + route panel --- */
+
+  .contact-grid {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 680px) {
+    .contact-grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  address {
+    font-style: normal;
+    margin: 0 0 0.9rem;
+    font-weight: 700;
+  }
+
+  .route-panel {
+    background: var(--paper);
+    border: 2px dashed var(--orange-dark);
+    border-radius: 18px;
+    padding: 1.75rem 1rem;
+    text-align: center;
+  }
+
+  .route-panel .path {
+    font-size: 1.6rem;
+    letter-spacing: 0.3rem;
+  }
+
+  .route-panel p {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  a {
+    color: var(--orange-dark);
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--orange-dark);
+    outline-offset: 3px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1.5rem 3rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="topbar">
+    <details class="nav-details">
+      <summary class="topbar-inner nav-toggle" aria-label="Toggle navigation menu, Let the Woof Shine">
+        <span class="brand">Let the Woof Shine</span>
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </summary>
+      <nav id="site-nav" aria-label="Section links">
+        <ul>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#philosophy">Philosophy &amp; behaviour</a></li>
+          <li><a href="#prices">Price list</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+
+  <div class="hero-content">
+    <img src="ltws-logo.jpg" alt="Let the Woof Shine Doggy Day Care logo">
+    
+    <p>A happy, safe and stimulating home-from-home where tails wag and confidence grows.</p>
+  </div>
+
+  <svg class="torn-edge" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="0,20 0,8 15,14 32,4 50,15 68,6 85,16 102,5 120,14 138,7 155,17 172,4 190,15 208,6 225,16 242,5 260,14 278,7 295,17 312,4 330,15 348,6 365,16 382,5 400,14 400,20"
+      fill="#fff2d9" />
+  </svg>
+</header>
+
+<main>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About us</h2>
+      <div class="about-grid">
+        <div>
+          <p>
+            Why Let The Woof Shine? Because I believe that dogs are so amazing that they deserve more credit and they should be understood "
+          </p>
+          
+        </div>
+        <div class="no-class-yet-old-stat-callout">
+          <img src="about-us.jpg" alt="" width="300" height="200">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="philosophy">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p>
+        We attend to a dog's individual needs — a chilled-out older dog and a hyperactive terrier are not having the same day, and
+        we don't make them pretend otherwise.
+      </p>
+      <div class="note-grid">
+        <div class="note-card">
+          <p>Positive reinforcement only — no shock collars, no
+          dominance theory, no exceptions.</p>
+        </div>
+        <div class="note-card">
+          <p>Small, temperament-matched play groups rather than one big
+          free-for-all.</p>
+        </div>
+        <div class="note-card">
+          <p>Scheduled quiet time, because even the goodest boy needs a
+          nap.</p>
+        </div>
+        <div class="note-card">
+          <p>Daily notes home, so you know whether today was a zoomies
+          day or a sleepy day.</p>
+        </div>
+        <div class="note-card">
+          <p>A proper induction visit before any dog joins a group, so
+          we actually know them first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <h2>Price list</h2>
+      <div class="ticket-row">
+        <div class="ticket">
+          <h3>Half day (up to 5 hours)</h3>
+          <span class="price">£16</span>
+        </div>
+        <div class="ticket">
+          <h3>Full day (up to 10 hours)</h3>
+          <span class="price">£25</span>
+        </div>
+        <div class="ticket">
+          <h3>Overnight stay (up to 24 hours)</h3>
+          <span class="price">£35</span>
+        </div>
+      </div>
+      <p class="note">
+        A meet-and-greet session is arranged prior to the first booking.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div>
+          <address>52 Miles Hill View<br> Chapel Allerton, Leeds<br> LS7 2EJ </address>
+          <p>
+            Open Monday–Friday, 7:30am–6:00pm. Weekend boarding by
+            arrangement.
+          </p>
+          <p>
+            📞 <a href="tel:+447515563417">+447515563417</a><br>
+            ✉️ <a href="mailto:letthewoofshine@gmail.com">letthewoofshine@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  ully licensed, fully insured, pet first aid trained and certified, level 4 behaviourist certificate British Canine Academy, DBS checked. Al certificates and documentation available to review on request.
+  Socials
+</footer>
+
+
+
+</body>
+</html>
