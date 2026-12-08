@@ -210,25 +210,6 @@
     margin-bottom: 1rem;
   }
 
-  /* --- Paw trail: a zigzag footpath running the length of the page --- */
-
-  .paw-trail {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 2;
-  }
-
-  .paw-step {
-    position: absolute;
-    font-size: 5rem;
-    opacity: ;
-    user-select: none;
-  }
-
   section .wrap > p { max-width: 62ch; }
 
   /* --- About: text + stat callout --- */
@@ -417,10 +398,28 @@
     font-size: 0.9rem;
     color: var(--muted);
   }
+  /* --- Work in progress banner --- */
+
+  .wip-banner {
+    background: var(--orange);
+    color: var(--ink);
+    border-bottom: 3px dashed var(--ink);
+    text-align: center;
+    padding: calc(0.6rem + env(safe-area-inset-top, 0px)) 1.5rem 0.6rem;
+    font-family: 'Fredoka', 'Segoe UI', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
 </style>
 </head>
 <body>
-
+<div class="wip-banner">
+  <p>WE ARE BOARDING ON NYE!</p>
+  <p>🐾 £45 overnight per dog 🐾</p>
+  <p>Limited places available - whatsapp us!</p>
+</div>
 <header class="hero" id="top">
   <div class="topbar">
     <details class="nav-details">
@@ -459,7 +458,17 @@
       <div class="about-grid">
         <div>
           <p>
-            Why Let The Woof Shine? Because I believe that dogs are so amazing that they deserve more credit and they should be understood "
+            Why are we here?<br> My name is <b>Laetitia</b>, a French girl with a passion for Wolves since I can
+remember! Quickly realising I would probably never get my dreamed animal, I started getting
+very interested in sleigh dogs and got myself a Malamute Shepherd as a family pet 13 years
+ago. Touko taught me a lot, he was the perfect dog. Until I started a family and misunderstood
+my role with him, and reactivity came along…
+A few years ago, I decided to focus on studying dogs, their behaviours, their position in society,
+and their minds !! I created <b>Let the Woof Shine</b> to meet different breeds, learn from the dogs
+and pass to them the few knowledge I acquired while doing my diploma as a behaviourist.
+Everyone wants to find their place in this world, dogs are just the same, all they ask for is to
+have a balanced and healthy relationship with humans and among other fellow mates.
+It is our responsibility as owners to let them shine, and I will do my best to help them achieve that.
           </p>
           
         </div>
@@ -474,29 +483,33 @@
     <div class="wrap">
       <h2>How it works</h2>
       <p>
-        We attend to a dog's individual needs — a chilled-out older dog and a hyperactive terrier are not having the same day, and
-        we don't make them pretend otherwise.
+        Here at home, we focus on <b>harmony</b>. Dogs are getting introduced to each other in a non
+stressed manner and throughout any step needed for each individual. We walk a lot in the
+woods as a pack, we play, we rest, we engage the <b>mind</b> with all sorts of stimulating games, we
+care for each other. Older dogs teach younger dogs, wiser dogs calm excitable dogs down.
+There is nothing better for dogs than to be together and learn from each other in a supervised
+environment.
       </p>
       <div class="note-grid">
         <div class="note-card">
-          <p>Positive reinforcement only — no shock collars, no
-          dominance theory, no exceptions.</p>
+          <p>Positive reinforcement only — no yelling, no punishment, no exceptions.
+We redirect unwanted behaviours towards desired behaviours.</p>
         </div>
         <div class="note-card">
-          <p>Small, temperament-matched play groups rather than one big
-          free-for-all.</p>
+          <p>Daily notes home, so you know whether today was a zoomies day or a
+sleepy day</p>
         </div>
         <div class="note-card">
           <p>Scheduled quiet time, because even the goodest boy needs a
           nap.</p>
         </div>
         <div class="note-card">
-          <p>Daily notes home, so you know whether today was a zoomies
-          day or a sleepy day.</p>
+          <p>We attend to a dog's individual needs — a chilled-out older dog and a hyperactive
+terrier are not having the same day, and we don't make them pretend otherwise.</p>
         </div>
         <div class="note-card">
-          <p>A proper induction visit before any dog joins a group, so
-          we actually know them first.</p>
+          <p>A proper induction visit before any dog joins a group, so we actually know
+them first.</p>
         </div>
       </div>
     </div>
@@ -547,8 +560,16 @@
 </main>
 
 <footer>
-  ully licensed, fully insured, pet first aid trained and certified, level 4 behaviourist certificate British Canine Academy, DBS checked. Al certificates and documentation available to review on request.
-  Socials
+  <p>
+    Fully licensed, fully insured, pet first aid trained and certified, level 4 behaviourist certificate British Canine Academy, DBS checked. Al certificates and documentation available to review on request.
+  </p>
+  <p>
+    <a href="https://www.instagram.com/letthewoofshine/" target="_blank" rel="noopener">Instagram</a> |
+    <a href="https://www.facebook.com/letthewoofshine" target="_blank" rel="noopener">Facebook</a>
+  </p>
+  <p>
+    &copy; 2026 Let the Woof Shine. All rights reserved.
+  </p>
 </footer>
 
 
