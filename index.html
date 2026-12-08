@@ -73,6 +73,13 @@
     text-decoration: none;
   }
 
+  .brand-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.8rem;
+  }
+
   summary.nav-toggle {
     list-style: none;
     cursor: pointer;
@@ -118,6 +125,10 @@
   }
 
   #site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     background: var(--cream);
     border-bottom: 2px solid var(--orange-dark);
   }
@@ -212,17 +223,30 @@
 
   section .wrap > p { max-width: 62ch; }
 
-  /* --- About: text + stat callout --- */
+  /* --- About: text wrapping around a floated image --- */
 
-  .about-grid {
-    display: grid;
-    gap: 2rem;
-    align-items: start;
+  .about {
+    display: flow-root; /* contains the float so the section doesn't collapse around it */
+  }
+
+  .about-img {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto; /* keeps the photo's own proportions, so it never stretches */
+    margin: 0 auto 1.25rem;
+    border-radius: 12px;
+  }
+
+  .about p {
+    margin: 0;
   }
 
   @media (min-width: 680px) {
-    .about-grid {
-      grid-template-columns: 1.4fr 1fr;
+    .about-img {
+      float: right;
+      width: 40%;
+      margin: 0.35rem 0 1rem 1.75rem;
     }
   }
 
@@ -398,6 +422,8 @@
     font-size: 0.9rem;
     color: var(--muted);
   }
+
+  
   /* --- Work in progress banner --- */
 
   .wip-banner {
@@ -412,30 +438,70 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
+
+  /* WhatsApp button */
+  a.whatsapp-btn {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font-family: 'Fredoka', 'Segoe UI', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    font-size: 0.9rem;
+    padding: 0.3rem 1rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 2px 2px 0 var(--yellow);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  }
+
+  a.whatsapp-btn:hover {
+    background: var(--yellow);
+    color: var(--ink);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  a.whatsapp-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--yellow);
+  }
+
+  a.whatsapp-btn:focus-visible {
+    outline: 3px solid var(--orange-dark);
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
 </style>
 </head>
 <body>
 <div class="wip-banner">
   <p>WE ARE BOARDING ON NYE!</p>
   <p>🐾 £45 overnight per dog 🐾</p>
-  <p>Limited places available - whatsapp us!</p>
+  <p>Limited places available</p>
 </div>
 <header class="hero" id="top">
   <div class="topbar">
-    <details class="nav-details">
-      <summary class="topbar-inner nav-toggle" aria-label="Toggle navigation menu, Let the Woof Shine">
+    <div class="topbar-inner">
+      <div class="brand-group">
         <span class="brand">Let the Woof Shine</span>
-        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
-      </summary>
-      <nav id="site-nav" aria-label="Section links">
-        <ul>
-          <li><a href="#about">About us</a></li>
-          <li><a href="#philosophy">Philosophy &amp; behaviour</a></li>
-          <li><a href="#prices">Price list</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </details>
+        <a class="whatsapp-btn" href="https://wa.me/447515563417" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <details class="nav-details">
+        <summary class="nav-toggle" aria-label="Toggle navigation menu">
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </summary>
+        <nav id="site-nav" aria-label="Section links">
+          <ul>
+            <li><a href="#about">About us</a></li>
+            <li><a href="#philosophy">How it works</a></li>
+            <li><a href="#prices">Price list</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
   </div>
 
   <div class="hero-content">
@@ -455,10 +521,10 @@
   <section id="about">
     <div class="wrap">
       <h2>About us</h2>
-      <div class="about-grid">
-        <div>
-          <p>
-            Why are we here?<br> My name is <b>Laetitia</b>, a French girl with a passion for Wolves since I can
+      <div class="about">
+        <img class="about-img" src="about-us.jpg" alt="" width="300" height="200">
+        <p>
+          Why are we here?<br> My name is <b>Laetitia</b>, a French girl with a passion for Wolves since I can
 remember! Quickly realising I would probably never get my dreamed animal, I started getting
 very interested in sleigh dogs and got myself a Malamute Shepherd as a family pet 13 years
 ago. Touko taught me a lot, he was the perfect dog. Until I started a family and misunderstood
@@ -469,12 +535,7 @@ and pass to them the few knowledge I acquired while doing my diploma as a behavi
 Everyone wants to find their place in this world, dogs are just the same, all they ask for is to
 have a balanced and healthy relationship with humans and among other fellow mates.
 It is our responsibility as owners to let them shine, and I will do my best to help them achieve that.
-          </p>
-          
-        </div>
-        <div class="no-class-yet-old-stat-callout">
-          <img src="about-us.jpg" alt="" width="300" height="200">
-        </div>
+        </p>
       </div>
     </div>
   </section>
@@ -561,7 +622,7 @@ them first.</p>
 
 <footer>
   <p>
-    Fully licensed, fully insured, pet first aid trained and certified, level 4 behaviourist certificate British Canine Academy, DBS checked. Al certificates and documentation available to review on request.
+    Fully licensed, fully insured, pet first aid trained and certified, level 4 behaviourist certificate British Canine Academy, DBS checked. All certificates and documentation available to review on request.
   </p>
   <p>
     <a href="https://www.instagram.com/letthewoofshine/" target="_blank" rel="noopener">Instagram</a> |
