@@ -473,6 +473,85 @@
     outline-offset: 3px;
     border-radius: 999px;
   }
+
+  .licence-section {
+  padding: 35px 15px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.licence-card {
+  max-width: 650px;
+  margin: auto;
+  padding: 35px 25px;
+  background: #fffaf3;
+  border: 1px solid #e8d8bf;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.licence-stars {
+  color: #d6a52c;
+  font-size: 38px;
+  letter-spacing: 5px;
+  margin-bottom: 12px;
+}
+
+.licence-stars span {
+  color: #ddd4c4;
+}
+
+.licence-card h2 {
+  color: #354b3c;
+  font-size: 27px;
+  margin: 10px 0;
+}
+
+.licence-intro {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.licence-divider {
+  width: 60px;
+  height: 3px;
+  background: #d6a52c;
+  margin: 22px auto;
+}
+
+.licence-benefits {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  display: inline-block;
+  text-align: left;
+  line-height: 2.3;
+  color: #354b3c;
+  font-size: 16px;
+}
+
+.licence-footer {
+  margin-top: 25px;
+  font-size: 13px;
+  color: #777;
+}
+
+@media (max-width: 480px) {
+  .licence-card {
+    padding: 25px 15px;
+  }
+
+  .licence-card h2 {
+    font-size: 22px;
+  }
+
+  .licence-benefits {
+    font-size: 14px;
+  }
+}
+
+
 </style>
 </head>
 <body>
@@ -506,12 +585,7 @@
 
   <div class="hero-content">
     <img src="ltws-logo.jpg" alt="Let the Woof Shine Doggy Day Care logo">
-    
-    <p>A happy, safe and stimulating home-from-home where tails wag and confidence grows.</p>
-    <p>
-        Fully licensed, fully insured, pet first aid trained and certified, level 4 behaviourist certificate British Canine Academy, DBS checked.
-  </p>
-  
+    <p>A happy, safe and stimulating home-from-home where tails wag and confidence grows.</p>  
   </div>
 
   <svg class="torn-edge" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
@@ -521,7 +595,34 @@
 </header>
 
 <main>
+  <section class="licence-section">
+  <div class="licence-card">
 
+    <div class="licence-stars" aria-label="4 out of 5 stars">
+      ★★★★<span>★</span>
+    </div>
+
+    <h2>4-Star Licensed Dog Care</h2>
+
+
+
+    <div class="licence-divider"></div>
+
+    <ul class="licence-benefits">
+      <li>✓ Licensed by Leeds City Council</li>
+      <li>✓ Fully insured</li>
+      <li>✓ Level 4 Canine Behaviourist qualification</li>
+      <li>✓ Pet first aid trained and certified</li>
+      <li>✓ DBS checked</li>
+    </ul>
+
+    <p class="licence-footer">
+      Let the Woof Shine – Dog Daycare & Home Boarding
+      <br>Chapel Allerton, Leeds
+    </p>
+
+  </div>
+</section>
   <section id="about">
     <div class="wrap">
       <h2>About us</h2>
